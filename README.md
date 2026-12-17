@@ -19,7 +19,7 @@
 ```sh
 mise install        # Node.js 24 を入れる
 npm install
-npm run dev         # http://localhost:5173 で開く(mise run dev でも可)
+npm run dev         # http://localhost:5280 で開く(mise run dev でも可)
 ```
 
 その他のコマンド:
@@ -27,7 +27,7 @@ npm run dev         # http://localhost:5173 で開く(mise run dev でも可)
 ```sh
 npm run typecheck   # TypeScript の型チェック(tsc)
 npm run build       # 型チェック + dist/ へ本番ビルド
-npm run preview     # ビルド結果をローカルで確認
+npm run preview     # ビルド結果を http://localhost:5281 で確認
 ```
 
 ## 構成
