@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Globe — 地球データ可視化</title>
+  </head>
+  <body>
+    <div id="globe"></div>
+    <aside id="panel">
+      <header>
+        <h1>Globe</h1>
+        <p class="sub">地球データ可視化(試作)</p>
+      </header>
+
+      <section class="layer" id="layer-quakes">
+        <label class="layer-toggle"><input type="checkbox" id="quakes-on" checked /> 地震 <span class="src">USGS</span></label>
+        <div class="layer-body">
+          <label class="row">期間
+            <select id="quakes-feed"></select>
+          </label>
+          <label class="row">最小マグニチュード <output id="quakes-minmag-out">0.0</output>
+            <input type="range" id="quakes-minmag" min="0" max="7" step="0.5" value="0" />
+          </label>
+          <p class="count" id="quakes-count">読み込み中…</p>
+          <div class="legend">
+            <div class="legend-title">震源の深さ(色)・規模(高さ)</div>
+            <div class="legend-bar" id="quakes-legend-bar"></div>
+            <div class="legend-scale"><span>0 km</span><span>70</span><span>300</span><span>700 km</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer" id="layer-countries">
+        <label class="layer-toggle"><input type="checkbox" id="countries-on" checked /> 国別統計 <span class="src">World Bank</span></label>
+        <div class="layer-body">
+          <label class="row">指標
+            <select id="countries-indicator"></select>
+          </label>
+          <label class="row check"><input type="checkbox" id="countries-3d" /> 値を高さでも表示(3D)</label>
+          <p class="count" id="countries-count">読み込み中…</p>
+          <div class="legend">
+            <div class="legend-title" id="countries-legend-title"></div>
+            <div class="legend-bar" id="countries-legend-bar"></div>
+            <div class="legend-scale"><span id="countries-legend-min"></span><span id="countries-legend-max"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer misc">
+        <label class="row check"><input type="checkbox" id="auto-rotate" checked /> 自動回転</label>
+        <label class="row check"><input type="checkbox" id="night" /> 夜の地球</label>
+      </section>
+
+      <p id="status" role="status"></p>
+    </aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "globe",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "立体の地球の上にさまざまなデータを可視化する3Dウェブアプリ(試作)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "globe.gl": "^2.46.2",
+    "i18n-iso-countries": "^7.14.0",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/topojson-client": "^3.1.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "world-atlas": "^2.0.2"
+  }
+}

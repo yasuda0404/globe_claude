@@ -1,0 +1,10 @@
+[tools]
+node = "24"
+
+[tasks.dev]
+description = "開発サーバーを起動"
+run = "npm run dev"
+
+[tasks.build]
+description = "型チェックと本番ビルド"
+run = "npm run build"
