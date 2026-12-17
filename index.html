@@ -47,6 +47,70 @@
         </div>
       </section>
 
+      <section class="layer off" id="layer-weather">
+        <label class="layer-toggle"><input type="checkbox" id="weather-on" /> 風・気温 <span class="src">Open-Meteo</span></label>
+        <div class="layer-body">
+          <label class="row check"><input type="checkbox" id="weather-temp" checked /> 気温(塗り分け)</label>
+          <label class="row check"><input type="checkbox" id="weather-wind" checked /> 風(流れる線)</label>
+          <p class="count" id="weather-count">オンにすると取得します</p>
+          <div class="legend">
+            <div class="legend-title">地上2mの気温</div>
+            <div class="legend-bar" id="weather-temp-legend"></div>
+            <div class="legend-scale"><span>-40℃</span><span>0</span><span>40℃</span></div>
+          </div>
+          <div class="legend">
+            <div class="legend-title">地上10mの風速</div>
+            <div class="legend-bar" id="weather-wind-legend"></div>
+            <div class="legend-scale"><span>0 m/s</span><span>10</span><span>20 m/s</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer off" id="layer-flights">
+        <label class="layer-toggle"><input type="checkbox" id="flights-on" /> 航空機 <span class="src">OpenSky</span></label>
+        <div class="layer-body">
+          <label class="row check"><input type="checkbox" id="flights-auto" /> 5分ごとに自動更新</label>
+          <button type="button" id="flights-refresh">今すぐ更新</button>
+          <p class="count" id="flights-count">オンにすると取得します</p>
+          <div class="legend">
+            <div class="legend-title">高度(色・高さ)</div>
+            <div class="legend-bar" id="flights-legend-bar"></div>
+            <div class="legend-scale"><span>0 m</span><span>6,500</span><span>13,000 m</span></div>
+          </div>
+          <p class="note">匿名利用は1日あたりの回数に上限があります(全世界の取得1回で4クレジット、1日400クレジット)。取得の合間は速度と方位から位置を進めています。</p>
+        </div>
+      </section>
+
+      <section class="layer off" id="layer-sats">
+        <label class="layer-toggle"><input type="checkbox" id="sats-on" /> 人工衛星 <span class="src">CelesTrak</span></label>
+        <div class="layer-body">
+          <div id="sats-groups" class="checks"></div>
+          <p class="count" id="sats-count">オンにすると取得します</p>
+          <p class="note">高さは実寸(地球半径に対する比)。軌道要素は2時間ブラウザに保存し、位置は satellite.js で毎秒計算します。</p>
+        </div>
+      </section>
+
+      <section class="layer off" id="layer-gibs">
+        <label class="layer-toggle"><input type="checkbox" id="gibs-on" /> 夜間光・植生 <span class="src">NASA GIBS</span></label>
+        <div class="layer-body">
+          <label class="row">画像
+            <select id="gibs-kind"></select>
+          </label>
+          <label class="row" id="gibs-year-row">年
+            <select id="gibs-year"></select>
+          </label>
+          <label class="row" id="gibs-month-row">年月
+            <input type="month" id="gibs-month" />
+          </label>
+          <p class="count" id="gibs-count"></p>
+          <div class="legend">
+            <div class="legend-title" id="gibs-legend-title"></div>
+            <div class="legend-bar" id="gibs-legend-bar"></div>
+            <div class="legend-scale"><span id="gibs-legend-min"></span><span id="gibs-legend-max"></span></div>
+          </div>
+        </div>
+      </section>
+
       <section class="layer misc">
         <label class="row check"><input type="checkbox" id="auto-rotate" checked /> 自動回転</label>
         <label class="row check"><input type="checkbox" id="night" /> 夜の地球</label>
